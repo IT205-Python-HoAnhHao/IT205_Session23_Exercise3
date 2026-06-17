@@ -1,13 +1,56 @@
-import math
+from datetime import datetime
 
-def show_flights(flights):
-    print("----- DANH SÁCH CHUYẾN BAY & HẬU CẦN -----")
-    for index, flight in enumerate(flights):
-        water_boxes = math.ceil(flight["passengers"] / 10)
+
+def check_duplicate_id(flight_id, flights):
+    normalized_id = flight_id.strip().upper()
+
+    for flight in flights:
+        if flight["flight_id"] == normalized_id:
+            return True
+
+    return False
+
+
+def add_new_flight(flights):
+    print("----- TIẾP NHẬN CHUYẾN BAY MỚI -----")
+
+    flight_id = input("Nhập mã chuyến bay: ").strip().upper()
+
+    if check_duplicate_id(flight_id, flights):
+        print("Mã chuyến bay đã tồn tại!")
+        return
+
+    try:
+        passengers = int(input("Nhập số lượng hành khách: "))
+
+        depart_time = input(
+            "Nhập thời gian cất cánh (YYYY-MM-DD HH:MM:SS): "
+        )
+
+        datetime.strptime(
+            depart_time,
+            "%Y-%m-%d %H:%M:%S"
+        )
+
+        duration_min = int(
+            input("Nhập số phút bay: ")
+        )
+
+        flights.append(
+            {
+                "flight_id": flight_id,
+                "passengers": passengers,
+                "depart_time": depart_time,
+                "duration_min": duration_min
+            }
+        )
 
         print(
-            f"{index}. Mã: {flight['flight_id']} | "
-            f"Khởi hành: {flight['depart_time']} | "
-            f"Số khách: {flight['passengers']} | "
-            f"Dự phòng: {water_boxes} thùng nước."
+            f">> Thêm chuyến bay {flight_id} thành công!"
+        )
+
+    except ValueError:
+        print(
+            "Sai định dạng thời gian! "
+            "Vui lòng nhập đúng chuẩn YYYY-MM-DD HH:MM:SS"
         )
